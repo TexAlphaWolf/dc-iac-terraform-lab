@@ -1,0 +1,22 @@
+{
+  "tfaudit": "1.0.0",
+  "detection": {
+    "detected": 4,
+    "expected": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "ok": true
+  },
+  "trap": {
+    "cases": 5,
+    "passed": 5,
+    "ok": true,
+    "detail": {
+      "destroy_skipped": true,
+      "noop_dropped": true,
+      "nested_cidr_found": true,
+      "glob_matches_v2": true,
+      "tags_not_dict_safe": true
+    }
+  }
+}

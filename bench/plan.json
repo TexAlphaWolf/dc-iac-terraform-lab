@@ -1,0 +1,125 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "aws_instance.web",
+      "type": "aws_instance",
+      "name": "web",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "tags": {
+            "env": "prod",
+            "owner": "tex"
+          }
+        }
+      }
+    },
+    {
+      "address": "aws_instance.bad",
+      "type": "aws_instance",
+      "name": "bad",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "tags": {
+            "env": "prod"
+          }
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.open",
+      "type": "aws_security_group",
+      "name": "open",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "ingress_cidr_blocks": [
+            "10.0.0.0/8",
+            "0.0.0.0/0"
+          ],
+          "tags": {
+            "env": "prod",
+            "owner": "tex"
+          }
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.public",
+      "type": "aws_s3_bucket",
+      "name": "public",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "acl": "public-read",
+          "tags": {
+            "env": "prod",
+            "owner": "tex"
+          }
+        }
+      }
+    },
+    {
+      "address": "local_file.world",
+      "type": "local_file",
+      "name": "world",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "file_permission": "0777",
+          "content": "x"
+        }
+      }
+    },
+    {
+      "address": "local_file.ok",
+      "type": "local_file",
+      "name": "ok",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "after": {
+          "file_permission": "0644",
+          "content": "x"
+        }
+      }
+    },
+    {
+      "address": "aws_instance.gone",
+      "type": "aws_instance",
+      "name": "gone",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "after": null
+      }
+    },
+    {
+      "address": "aws_instance.same",
+      "type": "aws_instance",
+      "name": "same",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "after": {
+          "tags": {}
+        }
+      }
+    }
+  ]
+}
